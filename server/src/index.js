@@ -27,7 +27,7 @@ async function main() {
   const { Server } = await import("socket.io");
   const { existsSync, readFileSync, writeFileSync } = await import("node:fs");
   const path = await import("node:path");
-  const { createCredentials } = await import("./services/credentials.js");
+  const { createCredentials, generateCredentials } = await import("./services/credentials.js");
   const { createTokens } = await import("./services/tokens.js");
   const { createMemoryStore } = await import("./store/memoryStore.js");
   const { createEventLog } = await import("./store/eventLog.js");
@@ -75,6 +75,17 @@ async function main() {
       vehicles: (seed.vehicles ?? []).map((vehicle) =>
         typeof vehicle === "string" ? vehicle : vehicle.reg,
       ),
+    });
+  } else if (config.SIMULATOR) {
+    // Cloud hosts like Render may run `npm run build` without `npm run reset`
+    // (or lose data/seed.local.json across ephemeral disks). Seed the story
+    // world in memory automatically so simulator deployments boot ready to use.
+    hospitals = freshHospitals(bootNow);
+    const story = loadStory();
+    const vehicles = (story.cast ?? []).map((member) => member.reg);
+    credentials = generateCredentials({
+      hospitalIds: hospitals.map((hospital) => hospital.id),
+      vehicles,
     });
   }
 
