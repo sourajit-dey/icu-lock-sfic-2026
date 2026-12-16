@@ -4,7 +4,7 @@ import { BrowserRouter, Link, Route, Routes, useNavigate, useParams } from "reac
 
 import AmbulanceApp from "./ambulance/AmbulanceApp.jsx";
 import { Banner, BigButton, Icon } from "./components";
-import { enterAmbulance, getHealth } from "./lib/api.js";
+import { enterAmbulance, getHealth, simulateAmbulanceReset } from "./lib/api.js";
 import { I18nProvider } from "./lib/i18n.jsx";
 import AdminPage from "./pages/admin/AdminPage.jsx";
 import AmbulanceEnterPage from "./pages/ambulance/AmbulanceEnterPage.jsx";
@@ -42,6 +42,7 @@ function HomePage() {
     setAmbError(null);
     try {
       const res = await enterAmbulance("WB-01");
+      await simulateAmbulanceReset(res.token).catch(() => {});
       const query = res.replayRouteId ? `?replay=${encodeURIComponent(res.replayRouteId)}` : "";
       navigate(`/a/${encodeURIComponent(res.token)}${query}`);
     } catch {

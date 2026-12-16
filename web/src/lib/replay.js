@@ -64,10 +64,13 @@ export async function createReplay(routeId) {
   const speedKmh = Number.isFinite(data.speedKmh) ? data.speedKmh : 40;
   const scenarioSpeed =
     Number.isFinite(data.scenarioSpeed) && data.scenarioSpeed > 0 ? data.scenarioSpeed : 1;
-  const startRealMs = Date.now();
+  let startRealMs = Date.now();
 
   return {
     routeId,
+    reset() {
+      startRealMs = Date.now();
+    },
     points() {
       return points;
     },

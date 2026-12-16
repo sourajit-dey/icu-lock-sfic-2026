@@ -8,6 +8,7 @@ import {
   pingRequest,
   simulateAmbulanceArrive,
   simulateAmbulanceLock,
+  simulateAmbulanceReset,
   uploadSlip,
 } from "../lib/api";
 import { useServerNow } from "../lib/clock";
@@ -414,8 +415,23 @@ export default function AmbulanceApp({ token }) {
     }
   }
 
+  async function resetTrip() {
+    if (busy) return;
+    setBusy(true);
+    setError(null);
+    try {
+      await simulateAmbulanceReset(token);
+      startOver();
+    } catch (failure) {
+      setError(formatError(failure, t));
+    } finally {
+      setBusy(false);
+    }
+  }
+
   function startOver() {
     queue.clear();
+    replayRef.current?.reset?.();
     replacePhoto(null);
     setRequest(null);
     setError(null);
@@ -560,11 +576,30 @@ export default function AmbulanceApp({ token }) {
           <Icon name="lock" size={18} />
           {t("app.title")}
         </span>
-        <span className="row" style={{ gap: "var(--s-2xs)" }}>
+        <span className="row" style={{ gap: "var(--s-xs)" }}>
           {wakeLockSupported && wakeLockActive ? (
             <span className="meta" title={t("waiting.locked")}>
               <Icon name="signal" size={14} />
             </span>
+          ) : null}
+          {simOn && request ? (
+            <button
+              type="button"
+              onClick={resetTrip}
+              disabled={busy}
+              style={{
+                background: "rgba(255,255,255,0.16)",
+                color: "#ffffff",
+                border: "1px solid rgba(255,255,255,0.28)",
+                borderRadius: 999,
+                padding: "4px 10px",
+                fontSize: 12,
+                fontWeight: 600,
+                cursor: busy ? "not-allowed" : "pointer",
+              }}
+            >
+              New trip
+            </button>
           ) : null}
           <span className="badge badge--sim">{t("app.prototype")}</span>
         </span>

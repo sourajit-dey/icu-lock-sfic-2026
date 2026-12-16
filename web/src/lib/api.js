@@ -91,6 +91,9 @@ export const simulateAmbulanceLock = (token, id) =>
 export const simulateAmbulanceArrive = (token, id) =>
   api(`/sim/ambulance-arrive/${id}`, { token, method: "POST", body: {} });
 
+export const simulateAmbulanceReset = (token) =>
+  api("/sim/ambulance-reset", { token, method: "POST", body: {} });
+
 /* --- hospital ------------------------------------------------------------ */
 
 export const getHospitalState = (token) => api("/state", { token });

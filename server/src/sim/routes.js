@@ -331,6 +331,31 @@ export function createSimRoutes({
         seq: store.seq,
       });
     });
+
+    router.post("/ambulance-reset", auth.requireAmbulance, async (req, res) => {
+      const outcome = await store.transact((tx) => {
+        const now = clock();
+        const current = tx.activeRequestFor(req.auth.vehicleReg);
+        if (!current) return { cleared: false };
+        const cancelled = cancel(current, { now });
+        if (!cancelled.changed) return { cleared: false };
+        if (cancelled.effects?.length) {
+          tx.applyEffects(cancelled.effects);
+        }
+        tx.saveRequest(cancelled.request);
+        tx.audit({
+          type: "REQUEST",
+          reasonCode: "REQUEST_CANCELLED",
+          requestId: current.id,
+          hospitalId: current.acceptedHospitalId ?? undefined,
+          fromState: current.state,
+          toState: STATE.CANCELLED,
+          bedClass: current.bedClass,
+        });
+        return { cleared: true, requestId: current.id };
+      });
+      res.json({ ok: true, ...outcome, seq: store.seq });
+    });
   }
 
   router.get("/routes", auth.requireAdmin, (_req, res) => {

@@ -500,5 +500,29 @@ describe("manual ambulance entry and gated demo features", () => {
       .send({});
     expect(arrived.status).toBe(200);
     expect(arrived.body.request.state).toBe(STATE.OCCUPIED);
+
+    // Resetting while locked frees the bed and allows creating a fresh trip cleanly.
+    const req2 = await request(fixture.app)
+      .post("/api/requests")
+      .set("Authorization", `Bearer ${ambToken}`)
+      .send({ bedClass: "L3_VENT", gps: startGps, idempotencyKey: "sim-amb-qr-2" });
+    expect(req2.status).toBe(201);
+    const lock2 = await request(fixture.app)
+      .post(`/api/sim/ambulance-lock/${req2.body.request.id}`)
+      .set("Authorization", `Bearer ${ambToken}`)
+      .send({});
+    expect(lock2.status).toBe(200);
+
+    const resetRes = await request(fixture.app)
+      .post("/api/sim/ambulance-reset")
+      .set("Authorization", `Bearer ${ambToken}`)
+      .send({});
+    expect(resetRes.status).toBe(200);
+    expect(resetRes.body.cleared).toBe(true);
+
+    const afterState = await request(fixture.app)
+      .get("/api/state")
+      .set("Authorization", `Bearer ${ambToken}`);
+    expect(afterState.body.request).toBeNull();
   });
 });
