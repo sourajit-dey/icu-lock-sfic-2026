@@ -1,0 +1,51 @@
+{
+  "name": "icu-lock",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "ICU bed-locking and ambulance relay — Seva First Innovation Challenge 2026 (Eastern Region)",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "start": "node server/src/index.js",
+    "dev": "cross-env NODE_ENV=development node --watch server/src/index.js",
+    "dev:web": "vite",
+    "build": "vite build",
+    "preview:web": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "secrets": "node scripts/gen-secrets.js",
+    "reset": "node scripts/reset.js",
+    "qr": "node scripts/qr.js",
+    "routes:fetch": "node scripts/fetch-routes.js",
+    "scenario:check": "node scripts/scenario-check.js",
+    "sim:ambulances": "node scripts/sim-ambulances.js",
+    "sim:race": "node scripts/sim-race.js",
+    "tamper-test": "node scripts/tamper-test.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "leaflet": "^1.9.4",
+    "multer": "^2.5.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-leaflet": "^5.0.0",
+    "react-router-dom": "^7.18.7",
+    "socket.io": "^4.8.4",
+    "socket.io-client": "^4.8.4",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "cross-env": "^10.1.0",
+    "supertest": "^7.3.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
+  }
+}

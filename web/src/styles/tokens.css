@@ -1,0 +1,168 @@
+/* ==========================================================================
+   ICU Lock — design tokens
+   Source of truth: DESIGN.md §2–§5. Do not add tokens outside this file.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* --- surfaces ---------------------------------------------------------- */
+  --canvas: #ffffff;
+  --parchment: #f5f5f7;
+  --pearl: #fafafc;
+  --tile: #272729;
+  --tile-2: #2a2a2c;
+  --black: #000000;
+  --overlay: rgba(0, 0, 0, 0.48);
+
+  /* --- text -------------------------------------------------------------- */
+  --ink: #1d1d1f;
+  --ink-2: #6e6e73;
+  --ink-3: #86868b;
+  --on-dark: #ffffff;
+  --on-dark-2: #cccccc;
+  --on-dark-3: #8e8e93;
+
+  /* --- lines ------------------------------------------------------------- */
+  --hairline: #d2d2d7;
+  --hairline-soft: #e8e8ed;
+
+  /* --- accent: the only interactive colour ------------------------------- */
+  --accent: #0066cc;
+  --accent-hover: #0071e3;
+  --accent-on-dark: #2997ff;
+  --accent-fill: #0066cc;
+  --accent-fill-hover: #0071e3;
+  --on-accent: #ffffff;
+  --accent-tint: #eaf3ff;
+
+  /* --- status (meaning layer, never decoration) ------------------------- */
+  --ok: #248a3d;
+  --ok-bg: #e8f5ec;
+  --ok-line: #bfe3ca;
+
+  --warn: #c93400;
+  --warn-bg: #fff2e8;
+  --warn-line: #ffd9bf;
+
+  --bad: #d70015;
+  --bad-bg: #ffecec;
+  --bad-line: #ffc9c9;
+
+  --info: #0066cc;
+  --info-bg: #eaf3ff;
+  --info-line: #cfe3ff;
+
+  --sim: #6e6e73;
+  --sim-bg: #f0f0f2;
+  --sim-line: #dededf;
+
+  /* --- radius ------------------------------------------------------------ */
+  --r-chip: 999px;
+  --r-sm: 8px;
+  --r-control: 11px;
+  --r-card: 18px;
+
+  /* --- space ------------------------------------------------------------- */
+  --s-xxs: 4px;
+  --s-xs: 8px;
+  --s-sm: 12px;
+  --s-md: 16px;
+  --s-lg: 24px;
+  --s-xl: 40px;
+  --s-section: 80px;
+
+  /* --- type -------------------------------------------------------------- */
+  --font-display: "SF Pro Display", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-text: "SF Pro Text", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+
+  --fs-display: 40px;
+  --fs-title: 28px;
+  --fs-headline: 21px;
+  --fs-numeric: 56px;
+  --fs-body-lg: 18px;
+  --fs-body: 17px;
+  --fs-caption: 14px;
+  --fs-fine: 12px;
+
+  --lh-tight: 1.08;
+  --lh-title: 1.14;
+  --lh-snug: 1.24;
+  --lh-body: 1.47;
+  --lh-airy: 1.5;
+
+  --tr-display: -0.02em;
+  --tr-title: -0.015em;
+  --tr-headline: -0.01em;
+  --tr-body: -0.022em;
+  --tr-caption: -0.016em;
+  --tr-numeric: -0.03em;
+
+  /* --- focus & motion ---------------------------------------------------- */
+  --focus: 0 0 0 3px rgba(0, 113, 227, 0.35), 0 0 0 1px var(--accent);
+  --ease: cubic-bezier(0.28, 0.11, 0.32, 1);
+  --dur: 180ms;
+
+  /* --- the single allowed shadow (product imagery only) ------------------ */
+  --shadow-product: rgba(0, 0, 0, 0.22) 3px 5px 30px;
+
+  /* --- targets ----------------------------------------------------------- */
+  --tap: 44px;
+  --tap-lg: 56px;
+}
+
+/* ==========================================================================
+   Dark mode: true black canvas, near-black tiles, brighter status hues.
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --canvas: #1c1c1e;
+  --parchment: #000000;
+  --pearl: #2c2c2e;
+  --tile: #1c1c1e;
+  --tile-2: #2c2c2e;
+  --black: #000000;
+
+  --ink: #f5f5f7;
+  --ink-2: #a1a1a6;
+  --ink-3: #8e8e93;
+  --on-dark: #ffffff;
+  --on-dark-2: #d2d2d7;
+  --on-dark-3: #a1a1a6;
+
+  --hairline: #3a3a3c;
+  --hairline-soft: #2c2c2e;
+
+  --accent: #2997ff;
+  --accent-hover: #5ab0ff;
+  --accent-on-dark: #2997ff;
+  --accent-fill: #0071e3;
+  --accent-fill-hover: #0066cc;
+  --on-accent: #ffffff;
+  --accent-tint: rgba(41, 151, 255, 0.16);
+
+  --ok: #30d158;
+  --ok-bg: rgba(48, 209, 88, 0.14);
+  --ok-line: rgba(48, 209, 88, 0.32);
+
+  --warn: #ff9f0a;
+  --warn-bg: rgba(255, 159, 10, 0.14);
+  --warn-line: rgba(255, 159, 10, 0.32);
+
+  --bad: #ff453a;
+  --bad-bg: rgba(255, 69, 58, 0.14);
+  --bad-line: rgba(255, 69, 58, 0.32);
+
+  --info: #2997ff;
+  --info-bg: rgba(41, 151, 255, 0.14);
+  --info-line: rgba(41, 151, 255, 0.32);
+
+  --sim: #a1a1a6;
+  --sim-bg: rgba(161, 161, 166, 0.16);
+  --sim-line: rgba(161, 161, 166, 0.32);
+
+  --focus: 0 0 0 3px rgba(41, 151, 255, 0.45), 0 0 0 1px var(--accent);
+}

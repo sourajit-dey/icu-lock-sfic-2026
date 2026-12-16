@@ -1,0 +1,27 @@
+{
+  "name": "Seva First stage story (section 17.2)",
+  "speedKmh": 40,
+  "cast": [
+    { "reg": "WB-01", "role": "hero", "routeId": "R1", "bedClass": "L3_VENT", "destinationHospitalId": "HOSP-B", "note": "The real phone. GPS replayed along R1 when the QR carries ?replay=R1." },
+    { "reg": "WB-02", "role": "race", "routeId": "R2", "bedClass": "L3_VENT", "destinationHospitalId": "HOSP-C" },
+    { "reg": "WB-03", "role": "race", "routeId": "R3", "bedClass": "L3_VENT", "destinationHospitalId": "HOSP-C" },
+    { "reg": "WB-04", "role": "race", "routeId": "R4", "bedClass": "L3_VENT", "destinationHospitalId": "HOSP-C" },
+    { "reg": "WB-05", "role": "silent", "routeId": "R5", "bedClass": "L2_ICU", "destinationHospitalId": "HOSP-A" },
+    { "reg": "WB-06", "role": "background", "routeId": "R6", "bedClass": "L3_VENT", "destinationHospitalId": "HOSP-A" },
+    { "reg": "WB-07", "role": "background", "routeId": "R7", "bedClass": "L3_VENT", "destinationHospitalId": "HOSP-D" },
+    { "reg": "WB-08", "role": "background", "routeId": "R2", "bedClass": "L2_ICU", "destinationHospitalId": "HOSP-C" }
+  ],
+  "steps": [
+    { "id": "background", "actor": "WB-06,WB-07", "do": "setup-background", "expect": "WB-06 LOCKED to HOSP-A and WB-07 LOCKED to HOSP-D, both moving" },
+    { "id": "hero-request", "actor": "WB-01", "do": "wait-human", "params": { "condition": "request-exists", "timeoutSec": 180 }, "expect": "OFFERED to the top 3 hospitals including HOSP-B" },
+    { "id": "hero-accept", "actor": "HOSP-B", "do": "hospital-action", "params": { "action": "accept", "autopilot_after_sec": 25 }, "expect": "PRE_ACCEPTED at HOSP-B with the bed count unchanged" },
+    { "id": "hero-lock", "actor": "WB-01", "do": "wait-human", "params": { "condition": "hero-locked", "timeoutSec": 240, "autopilot_drive": true }, "expect": "LOCKED only after 2 consecutive in-window pings; signed QR pass on the phone" },
+    { "id": "race", "actor": "WB-02,WB-03,WB-04", "do": "request", "params": { "simultaneous": true, "autopilot_accept_hospital": "HOSP-C" }, "expect": "exactly 1 LOCKED at HOSP-C and 2 rerouted" },
+    { "id": "silent", "actor": "WB-05", "do": "go-silent", "params": { "after_lock": true }, "expect": "SILENT_AMBULANCE alert and a Keep lock / Release bed prompt at HOSP-A" },
+    { "id": "aging-verify", "actor": "presenter", "do": "wait-human", "params": { "condition": "none", "timeoutSec": 1 }, "expect": "presenter presses Verify and +1 Free live on the hospital console" },
+    { "id": "er-full", "actor": "HOSP-B", "do": "hospital-action", "params": { "action": "er-full", "autopilot_after_sec": 20 }, "expect": "lockEpoch incremented, no bed confirmed on the phone, sister offer to HOSP-E, old pass refused" },
+    { "id": "sister-accept", "actor": "HOSP-E", "do": "hospital-action", "params": { "action": "accept", "autopilot_after_sec": 20 }, "expect": "new pass issued at the sister hospital" },
+    { "id": "gate-scan", "actor": "HOSP-E", "do": "hospital-action", "params": { "action": "gate-scan", "autopilot_after_sec": 10 }, "expect": "OCCUPIED; a second scan of the same pass is rejected" },
+    { "id": "audit", "actor": "admin", "do": "assert", "params": { "check": "audit-verifies" }, "expect": "chain intact with the full audit trail of the story" }
+  ]
+}

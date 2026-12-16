@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Secrets — never commit. .env.example is the committed template.
+.env
+.env.*
+!.env.example
+data/credentials.local.txt
+
+# Build output
+out/
+web/dist/
+coverage/
+.vite/
+
+# Runtime artefacts
+data/anchors.log
+data/anchors.archive-*.log
+data/seed.local.json
+*.log
+
+# Editor and OS noise
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local agent/design guides (kept locally, not pushed)
+.agent/
+AGENT.md
+DESIGN.md
+DESIGN.apple-reference.md
+design/

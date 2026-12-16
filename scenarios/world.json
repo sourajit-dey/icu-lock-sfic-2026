@@ -1,0 +1,76 @@
+{
+  "name": "NH-16 corridor story world (fictional hospitals, real roads)",
+  "hospitals": [
+    {
+      "id": "HOSP-A",
+      "name": "Howrah District Hospital",
+      "type": "government",
+      "capabilities": ["NEURO_CT"],
+      "coordinates": { "lat": 22.5958, "lng": 88.2636 },
+      "sisterHospitalId": "HOSP-B",
+      "pools": {
+        "L3_VENT": { "capacity": 4, "occupied": 3, "locked": 0 },
+        "L2_ICU": { "capacity": 4, "occupied": 2, "locked": 0 },
+        "SISTER_QUOTA": { "capacity": 1, "occupied": 0, "locked": 0 }
+      }
+    },
+    {
+      "id": "HOSP-B",
+      "name": "Kolkata Medical College ICU",
+      "type": "government",
+      "capabilities": ["NEURO_CT", "CARDIAC_CATH"],
+      "coordinates": { "lat": 22.5726, "lng": 88.3639 },
+      "sisterHospitalId": "HOSP-E",
+      "pools": {
+        "L3_VENT": { "capacity": 4, "occupied": 2, "locked": 0 },
+        "L2_ICU": { "capacity": 4, "occupied": 2, "locked": 0 },
+        "SISTER_QUOTA": { "capacity": 1, "occupied": 0, "locked": 0 }
+      }
+    },
+    {
+      "id": "HOSP-C",
+      "name": "Park Circus Critical Care",
+      "type": "private",
+      "capabilities": [],
+      "coordinates": { "lat": 22.545, "lng": 88.369 },
+      "sisterHospitalId": "HOSP-E",
+      "pools": {
+        "L3_VENT": { "capacity": 2, "occupied": 1, "locked": 0 },
+        "L2_ICU": { "capacity": 3, "occupied": 1, "locked": 0 },
+        "SISTER_QUOTA": { "capacity": 1, "occupied": 0, "locked": 0 }
+      }
+    },
+    {
+      "id": "HOSP-D",
+      "name": "Uluberia Sub-Divisional Hospital",
+      "type": "government",
+      "capabilities": [],
+      "coordinates": { "lat": 22.5894, "lng": 88.1083 },
+      "sisterHospitalId": "HOSP-A",
+      "pools": {
+        "L3_VENT": { "capacity": 2, "occupied": 1, "locked": 0 },
+        "L2_ICU": { "capacity": 2, "occupied": 1, "locked": 0, "verifiedAgoMin": 400 },
+        "SISTER_QUOTA": { "capacity": 0, "occupied": 0, "locked": 0 }
+      }
+    },
+    {
+      "id": "HOSP-E",
+      "name": "Lake Gardens Sister ICU",
+      "type": "private",
+      "capabilities": ["NEURO_CT"],
+      "coordinates": { "lat": 22.497, "lng": 88.33 },
+      "sisterHospitalId": "HOSP-B",
+      "pools": {
+        "L3_VENT": { "capacity": 2, "occupied": 1, "locked": 0 },
+        "L2_ICU": { "capacity": 2, "occupied": 1, "locked": 0 },
+        "SISTER_QUOTA": { "capacity": 2, "occupied": 0, "locked": 0 }
+      }
+    }
+  ],
+  "notes": [
+    "HOSP-B has exactly 2 free L3_VENT beds (the hero destination).",
+    "HOSP-C has exactly 1 free L3_VENT bed (the last bed of the race).",
+    "HOSP-A's single free L3_VENT is taken by background ambulance WB-06 and HOSP-D's by WB-07 at story start, so the hero fan-out from the west still includes HOSP-B in the top 3.",
+    "HOSP-E, the sister hospital for HOSP-B, holds the SISTER_QUOTA pool used after an ER Full handoff."
+  ]
+}

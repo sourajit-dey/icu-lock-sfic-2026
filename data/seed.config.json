@@ -1,0 +1,156 @@
+{
+  "comment": "Relative-placement templates for npm run reset when SIMULATOR=false (AGENT.md 17.1). Offsets are kilometres east/north of SEED_CENTER_LAT/LNG; the centre defaults to Howrah/Kolkata so a phone at the venue is inside the lock window of the nearest hospital.",
+  "defaultCenter": {
+    "lat": 22.58,
+    "lng": 88.3
+  },
+  "hospitals": [
+    {
+      "id": "HOSP-A",
+      "name": "Howrah District Hospital",
+      "type": "government",
+      "capabilities": [
+        "NEURO_CT"
+      ],
+      "offsetKm": {
+        "east": -3,
+        "north": 1.5
+      },
+      "sisterHospitalId": "HOSP-B",
+      "pools": {
+        "L3_VENT": {
+          "capacity": 4,
+          "occupied": 2,
+          "locked": 0
+        },
+        "L2_ICU": {
+          "capacity": 4,
+          "occupied": 2,
+          "locked": 0
+        },
+        "SISTER_QUOTA": {
+          "capacity": 1,
+          "occupied": 0,
+          "locked": 0
+        }
+      }
+    },
+    {
+      "id": "HOSP-B",
+      "name": "Kolkata Medical College ICU",
+      "type": "government",
+      "capabilities": [
+        "NEURO_CT",
+        "CARDIAC_CATH"
+      ],
+      "offsetKm": {
+        "east": 6,
+        "north": -1
+      },
+      "sisterHospitalId": "HOSP-E",
+      "pools": {
+        "L3_VENT": {
+          "capacity": 4,
+          "occupied": 2,
+          "locked": 0
+        },
+        "L2_ICU": {
+          "capacity": 4,
+          "occupied": 2,
+          "locked": 0
+        },
+        "SISTER_QUOTA": {
+          "capacity": 1,
+          "occupied": 0,
+          "locked": 0
+        }
+      }
+    },
+    {
+      "id": "HOSP-C",
+      "name": "Park Circus Critical Care",
+      "type": "private",
+      "capabilities": [],
+      "offsetKm": {
+        "east": 12,
+        "north": -4
+      },
+      "sisterHospitalId": "HOSP-E",
+      "pools": {
+        "L3_VENT": {
+          "capacity": 2,
+          "occupied": 1,
+          "locked": 0
+        },
+        "L2_ICU": {
+          "capacity": 3,
+          "occupied": 1,
+          "locked": 0
+        },
+        "SISTER_QUOTA": {
+          "capacity": 1,
+          "occupied": 0,
+          "locked": 0
+        }
+      }
+    },
+    {
+      "id": "HOSP-D",
+      "name": "Far Ring Hospital",
+      "type": "government",
+      "capabilities": [],
+      "offsetKm": {
+        "east": -45,
+        "north": 8
+      },
+      "sisterHospitalId": "HOSP-A",
+      "pools": {
+        "L3_VENT": {
+          "capacity": 3,
+          "occupied": 1,
+          "locked": 0
+        },
+        "L2_ICU": {
+          "capacity": 3,
+          "occupied": 1,
+          "locked": 0
+        },
+        "SISTER_QUOTA": {
+          "capacity": 1,
+          "occupied": 0,
+          "locked": 0
+        }
+      }
+    },
+    {
+      "id": "HOSP-E",
+      "name": "Lake Gardens Sister ICU",
+      "type": "private",
+      "capabilities": [
+        "NEURO_CT"
+      ],
+      "offsetKm": {
+        "east": 8,
+        "north": -9
+      },
+      "sisterHospitalId": "HOSP-B",
+      "pools": {
+        "L3_VENT": {
+          "capacity": 2,
+          "occupied": 1,
+          "locked": 0
+        },
+        "L2_ICU": {
+          "capacity": 2,
+          "occupied": 1,
+          "locked": 0
+        },
+        "SISTER_QUOTA": {
+          "capacity": 2,
+          "occupied": 0,
+          "locked": 0
+        }
+      }
+    }
+  ]
+}
